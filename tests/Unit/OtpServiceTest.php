@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Blamodex\Otp\Tests\Unit;
 
+use Blamodex\Otp\Models\OneTimePassword;
 use Blamodex\Otp\Services\OtpService;
 use Blamodex\Otp\Tests\TestCase;
 use Blamodex\Otp\Tests\Fixtures\DummyOtpUser;
@@ -52,6 +53,26 @@ class OtpServiceTest extends TestCase
 
         $this->assertTrue($otpService->verify($user, $oneTimePassword));
         $this->assertFalse($otpService->verify($user, $oneTimePassword));
+    }
+
+    /**
+     * Generating a new OTP expires the previous one but not the new one.
+     */
+    public function test_generate_expires_the_previous_otp(): void
+    {
+        $user = DummyOtpUser::create();
+
+        $otpService = new OtpService();
+
+        $otpService->generate($user);
+        $otpService->generate($user);
+
+        $otps = OneTimePassword::query()->orderBy('id')->get();
+
+        $this->assertCount(2, $otps);
+        $this->assertTrue($otps[0]->expired_at->lessThanOrEqualTo(now()), 'previous OTP should be expired');
+        $this->assertTrue($otps[1]->expired_at->greaterThan(now()), 'new OTP should still be active');
+        $this->assertSame($otps[1]->id, OneTimePassword::getCurrentFor($user)?->id);
     }
 
     /**

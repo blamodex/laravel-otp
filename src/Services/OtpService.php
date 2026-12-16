@@ -27,14 +27,15 @@ class OtpService
         $otpData = app(OtpGeneratorInterface::class)->generate();
 
         DB::transaction(function () use ($model, $otpData) {
+            // Expire earlier OTPs first, so the new one isn't caught up in it.
+            $this->expireAllFor($model);
+
             $otp = new OneTimePassword();
             $otp->one_time_passwordable_id = $model->getKey();
             $otp->one_time_passwordable_type = $model->getMorphClass();
             $otp->password_hash = $otpData->passwordHash;
             $otp->expired_at = now()->addSeconds(config('blamodex.otp.expiry'));
             $otp->save();
-
-            $this->expireAllFor($model);
 
             event(new OneTimePasswordCreated($otp));
         });
