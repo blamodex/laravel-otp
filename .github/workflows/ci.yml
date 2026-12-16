@@ -44,6 +44,9 @@ jobs:
           composer require "orchestra/testbench:${{ matrix.testbench }}" --dev --no-interaction --no-update
           composer update --with-all-dependencies --no-interaction --prefer-dist --optimize-autoloader
 
+      - name: Audit dependencies for known vulnerabilities
+        run: composer audit --no-interaction
+
       - name: Run linting
         run: composer lint
 
