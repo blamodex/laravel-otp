@@ -14,9 +14,18 @@ jobs:
   lint-analyze-test:
     runs-on: ubuntu-latest
 
+    name: PHP ${{ matrix.php-version }} / Laravel ${{ matrix.laravel }}
+
     strategy:
+      fail-fast: false
       matrix:
-        php-version: ['8.4']
+        php-version: ['8.3', '8.4']
+        laravel: ['12.*', '13.*']
+        include:
+          - laravel: '12.*'
+            testbench: '10.*'
+          - laravel: '13.*'
+            testbench: '11.*'
 
     steps:
       - name: Checkout code
@@ -30,7 +39,10 @@ jobs:
           coverage: none
 
       - name: Install dependencies
-        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+        run: |
+          composer require "illuminate/support:${{ matrix.laravel }}" --no-interaction --no-update
+          composer require "orchestra/testbench:${{ matrix.testbench }}" --dev --no-interaction --no-update
+          composer update --with-all-dependencies --no-interaction --prefer-dist --optimize-autoloader
 
       - name: Run linting
         run: composer lint
