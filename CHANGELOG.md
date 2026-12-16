@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Generating an OTP now expires the model's previous active OTPs. `expireAllFor()` only matched rows with no expiry, but every OTP is created with one, so it never expired anything.
+
 ## [1.1.0] - 2026-12-15
 
 ### Added

@@ -8,6 +8,7 @@ use Blamodex\Otp\Models\OneTimePassword;
 use Blamodex\Otp\Services\OtpGenerator;
 use Blamodex\Otp\Tests\TestCase;
 use Blamodex\Otp\Tests\Fixtures\DummyOtpUser;
+use Illuminate\Support\Carbon;
 
 class OneTimePasswordTest extends TestCase
 {
@@ -60,6 +61,68 @@ class OneTimePasswordTest extends TestCase
         $this->assertNotNull(
             OneTimePassword::first()->fresh()->expired_at
         );
+    }
+
+    /**
+     * It expires active OTPs that have a future expiry, which is how every
+     * generated OTP is stored.
+     */
+    public function test_expire_all_for_expires_otps_with_a_future_expiry()
+    {
+        Carbon::setTestNow('2026-01-01 12:00:00');
+        $user = DummyOtpUser::create();
+
+        $otp = OneTimePassword::create([
+            'one_time_passwordable_id' => $user->id,
+            'one_time_passwordable_type' => DummyOtpUser::class,
+            'password_hash' => 'foo',
+            'expired_at' => now()->addMinutes(10),
+        ]);
+
+        OneTimePassword::expireAllFor($user);
+
+        $this->assertTrue($otp->fresh()->expired_at->equalTo(now()));
+        $this->assertNull(OneTimePassword::getCurrentFor($user));
+
+        Carbon::setTestNow();
+    }
+
+    /**
+     * It leaves used, already-expired, and other models' OTPs alone.
+     */
+    public function test_expire_all_for_only_touches_the_models_active_otps()
+    {
+        Carbon::setTestNow('2026-01-01 12:00:00');
+        $user = DummyOtpUser::create();
+        $other = DummyOtpUser::create();
+
+        $used = OneTimePassword::create([
+            'one_time_passwordable_id' => $user->id,
+            'one_time_passwordable_type' => DummyOtpUser::class,
+            'password_hash' => 'foo',
+            'expired_at' => now()->addMinutes(10),
+            'used_at' => now()->subMinute(),
+        ]);
+        $alreadyExpired = OneTimePassword::create([
+            'one_time_passwordable_id' => $user->id,
+            'one_time_passwordable_type' => DummyOtpUser::class,
+            'password_hash' => 'foo',
+            'expired_at' => now()->subHour(),
+        ]);
+        $othersActive = OneTimePassword::create([
+            'one_time_passwordable_id' => $other->id,
+            'one_time_passwordable_type' => DummyOtpUser::class,
+            'password_hash' => 'foo',
+            'expired_at' => now()->addMinutes(10),
+        ]);
+
+        OneTimePassword::expireAllFor($user);
+
+        $this->assertTrue($used->fresh()->expired_at->equalTo(now()->addMinutes(10)));
+        $this->assertTrue($alreadyExpired->fresh()->expired_at->equalTo(now()->subHour()));
+        $this->assertTrue($othersActive->fresh()->expired_at->equalTo(now()->addMinutes(10)));
+
+        Carbon::setTestNow();
     }
 
     /**

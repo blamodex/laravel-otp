@@ -83,7 +83,11 @@ class OneTimePassword extends Model
             ->where('one_time_passwordable_id', $model->getKey())
             ->where('one_time_passwordable_type', $model->getMorphClass())
             ->whereNull('used_at')
-            ->whereNull('expired_at')
+            ->where(function ($query) {
+                // Every OTP is created with a future expiry, so "active" means
+                // not yet expired rather than having no expiry at all.
+                $query->whereNull('expired_at')->orWhere('expired_at', '>', now());
+            })
             ->update(['expired_at' => now()]);
     }
 
