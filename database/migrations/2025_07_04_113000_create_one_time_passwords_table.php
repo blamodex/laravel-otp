@@ -17,7 +17,8 @@ return new class extends Migration
             $table->string('password_hash');
 
             // Polymorphic relationship
-            $table->morphs('one_time_passwordable');
+            // Explicit index name: the generated one is 74 characters, over MySQL's 64.
+            $table->morphs('one_time_passwordable', 'one_time_passwords_passwordable_index');
 
             // Tracking
             $table->dateTime('used_at')->nullable();

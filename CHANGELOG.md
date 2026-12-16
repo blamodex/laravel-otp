@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-16
+
+### Fixed
+- The migration failed on MySQL: the generated polymorphic index name was 74 characters, over MySQL's 64-character limit. The index now has an explicit name, `one_time_passwords_passwordable_index`.
+
 ## [1.1.1] - 2026-12-16
 
 ### Fixed
@@ -39,7 +44,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Migrations and factories
 - Laravel service provider with auto-discovery
 
-[Unreleased]: https://github.com/blamodex/laravel-otp/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/blamodex/laravel-otp/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/blamodex/laravel-otp/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/blamodex/laravel-otp/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/blamodex/laravel-otp/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/blamodex/laravel-otp/releases/tag/v1.0.0
