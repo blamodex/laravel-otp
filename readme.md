@@ -4,8 +4,8 @@
 [![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/blamodex/laravel-otp/ci.yml?label=tests&style=flat-square)](https://github.com/blamodex/laravel-otp/actions)
 [![Total Downloads](https://img.shields.io/packagist/dt/blamodex/laravel-otp.svg?style=flat-square)](https://packagist.org/packages/blamodex/laravel-otp)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
-[![Laravel](https://img.shields.io/badge/Laravel-12-red.svg?style=flat-square)](https://laravel.com)
-[![PHP](https://img.shields.io/badge/PHP-8.2%2B-blue.svg?style=flat-square)](https://www.php.net/)
+[![Laravel](https://img.shields.io/badge/Laravel-12%20%7C%2013-red.svg?style=flat-square)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.3%2B-blue.svg?style=flat-square)](https://www.php.net/)
 
 A lightweight Laravel package to add one-time password (OTP) capabilities to any Eloquent model using polymorphic relationships.
 
