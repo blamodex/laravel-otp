@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-15
+
+### Added
+- Laravel 13 support (`illuminate/*` `^12.0 || ^13.0`, Testbench `^10.0 || ^11.0`)
+- CI matrix covering Laravel 12 and 13 on PHP 8.3 and 8.4
+- CI `composer audit` step that fails the build on dependency security advisories
+
+### Changed
+- Minimum PHP version raised to 8.3
+
 ## [1.0.0] - 2025-11-29
 
 ### Added
@@ -24,5 +34,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Migrations and factories
 - Laravel service provider with auto-discovery
 
-[Unreleased]: https://github.com/blamodex/laravel-otp/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/blamodex/laravel-otp/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/blamodex/laravel-otp/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/blamodex/laravel-otp/releases/tag/v1.0.0
