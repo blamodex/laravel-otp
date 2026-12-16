@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-16
+
 ### Fixed
 - Generating an OTP now expires the model's previous active OTPs. `expireAllFor()` only matched rows with no expiry, but every OTP is created with one, so it never expired anything.
 
@@ -37,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Migrations and factories
 - Laravel service provider with auto-discovery
 
-[Unreleased]: https://github.com/blamodex/laravel-otp/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/blamodex/laravel-otp/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/blamodex/laravel-otp/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/blamodex/laravel-otp/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/blamodex/laravel-otp/releases/tag/v1.0.0
